@@ -94,11 +94,11 @@ jobs:
 
     steps:
 
-      - name: Checkout Main
-        uses: actions/checkout@v4.1.1
+      - name: Checkout fork
+        uses: actions/checkout@v4
         with:
-          path: main
-          submodules: recursive
+          repository: 'endy128/YTLiteDiarrhea'
+          ref: 'main'
 
       - name: Download built debs
         uses: actions/download-artifact@v8
