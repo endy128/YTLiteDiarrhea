@@ -93,13 +93,6 @@ jobs:
       contents: write
 
     steps:
-
-      - name: Checkout fork
-        uses: actions/checkout@v4
-        with:
-          repository: 'endy128/YTLiteDiarrhea'
-          ref: 'main'
-
       - name: Download built debs
         uses: actions/download-artifact@v8
         with:

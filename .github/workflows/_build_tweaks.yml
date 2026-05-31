@@ -56,6 +56,12 @@ jobs:
         run: |
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
           echo "THEOS=${{ github.workspace }}/theos" >> $GITHUB_ENV
+      
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          repository: 'endy128/YTLiteDiarrhea'
+          ref: 'main'
 
       - name: Cache Theos
         if: ${{ inputs.enable_youpip || inputs.enable_ytuhd || inputs.enable_yq || inputs.enable_ryd || inputs.enable_ytabc || inputs.enable_demc }}
@@ -105,7 +111,7 @@ jobs:
       - name: Patch YTLite deb (fix playbackRate crash)
         run: |
           sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-          python3 main/patch_ytlite.py ${{ github.workspace }}/ytplus.deb -o ${{ github.workspace }}/ytplus.deb
+          python3 patch_ytlite.py ${{ github.workspace }}/ytplus.deb -o ${{ github.workspace }}/ytplus.deb
 
       - name: Clone YouTubeHeader
         if: ${{ inputs.enable_youpip || inputs.enable_ytuhd || inputs.enable_yq || inputs.enable_ryd || inputs.enable_ytabc || inputs.enable_demc }}
